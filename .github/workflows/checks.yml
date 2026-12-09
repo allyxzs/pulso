@@ -1,0 +1,17 @@
+name: Verificação
+on: [push, pull_request]
+jobs:
+  test:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+      - name: Testar calendário e CSV
+        run: npm test
+      - name: Verificar sintaxe dos módulos
+        run: |
+          node --check src/core.js
+          node --check src/app.js
+          node --check sw.js
